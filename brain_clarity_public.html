@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Mind, Better Life | Personal Clarity Guide</title>
+    <!-- Modern Marketing Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables - Ultra Premium Dark Theme */
+        :root {
+            --bg-color: #050b14;
+            --timeline-color: #1e293b;
+            --primary: #06b6d4; /* Cyan 500 */
+            --primary-glow: rgba(6, 182, 212, 0.4);
+            --secondary: #8b5cf6; /* Violet 500 */
+            --secondary-glow: rgba(139, 92, 246, 0.4);
+            --danger: #ef4444; /* Red 500 */
+            --danger-glow: rgba(239, 68, 68, 0.4);
+            --warning: #f59e0b; /* Amber */
+            --warning-glow: rgba(245, 158, 11, 0.4);
+            --success: #10b981; /* Emerald */
+            --success-glow: rgba(16, 185, 129, 0.4);
+            --pink: #ec4899;
+            --pink-glow: rgba(236, 72, 153, 0.4);
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-headings: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* Language Toggle Logic */
+        html[lang="en"] .fr { display: none !important; }
+        html[lang="fr"] .en { display: none !important; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Nav Toggle */
+        .top-nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .lang-toggle {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--primary);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--font-headings);
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+        .lang-toggle:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 5rem;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(5, 11, 20, 0.7), rgba(5, 11, 20, 0.95)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=1920') center/cover fixed;
+            border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h1 {
+            font-family: var(--font-headings);
+            font-size: clamp(2rem, 4vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p.author {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* AI Video Box */
+        .ai-video-box {
+            position: relative;
+            background: #0f172a;
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            overflow: hidden;
+            height: 400px;
+            max-width: 1000px;
+            margin: 3rem auto;
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+        .brain-canvas { position: absolute; top:0; left:0; width: 100%; height: 100%; z-index: 2; }
+
+        .ai-slide { z-index: 10; position: absolute; bottom: 10%; width: 90%; left: 5%; opacity: 0; transition: opacity 1s ease, transform 1s ease; text-align: center; pointer-events: none; transform: translateY(20px);}
+        .ai-slide.active { opacity: 1; transform: translateY(0); }
+        .ai-slide h3 { font-size: 1.5rem; margin-bottom: 0.5rem; font-family: var(--font-headings); color: #fff; }
+        .ai-slide p { color: var(--text-muted); font-size: 1rem; }
+
+        /* Grid */
+        .story-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .scene {
+            perspective: 1500px;
+            height: 400px;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .scene:hover .flashcard, .flashcard.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-front { border-top: 5px solid var(--primary); }
+        .card-back { transform: rotateY(180deg); border: 1px solid var(--primary); box-shadow: 0 0 20px var(--primary-glow); }
+
+        .card-title { font-family: var(--font-headings); font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
+        .infographic-stat { font-family: var(--font-headings); font-size: 2.2rem; font-weight: 900; margin: 0.5rem 0; }
+        .card-hint { position: absolute; bottom: 20px; font-size: 0.7rem; opacity: 0.5; letter-spacing: 1px; }
+        .solution-badge { color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; }
+
+        .card-back ul { text-align: left; padding-left: 1rem; font-size: 0.9rem; color: var(--text-muted); list-style: none; }
+        .card-back li { margin-bottom: 0.5rem; position: relative; padding-left: 1.2rem; }
+        .card-back li::before { content: '✦'; position: absolute; left: 0; color: var(--primary); }
+        .card-back strong { color: #fff; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 4rem 1rem; }
+            .ai-video-box { height: 350px; }
+            .story-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body lang="en">
+
+    <nav class="top-nav">
+        <button id="lang-btn" class="lang-toggle" onclick="toggleLanguage()">🇫🇷 Français</button>
+    </nav>
+
+    <header class="hero">
+        <div class="en">
+            <h1>Clear Mind, Better Life</h1>
+            <p class="author">Authored by El Mostafa Bouattane, MD, MBA</p>
+            <p style="color: var(--text-muted); max-width: 650px; margin: 1rem auto 0; font-size: 1.1rem;">
+                Deciphering the neural architecture of modern cognitive challenges. Discover simple, proven habits to regain control over your attention.
+            </p>
+        </div>
+        <div class="fr">
+            <h1>Esprit Clair, Vie Meilleure</h1>
+            <p class="author">Auteur : El Mostafa Bouattane, MD, MBA</p>
+            <p style="color: var(--text-muted); max-width: 650px; margin: 1rem auto 0; font-size: 1.1rem;">
+                Déchiffrer l'architecture neuronale des défis cognitifs modernes. Découvrez des habitudes simples pour reprendre le contrôle de votre attention.
+            </p>
+        </div>
+    </header>
+
+    <section class="ai-video-box">
+        <canvas id="brainCanvas" class="brain-canvas"></canvas>
+        <div class="ai-slide en active">
+            <h3>Neural Efficiency</h3>
+            <p>Your brain is optimized for high-performance when clarity is guarded.</p>
+        </div>
+        <div class="ai-slide fr active">
+            <h3>Efficacité Neurale</h3>
+            <p>Votre cerveau est optimisé pour la performance quand la clarté est préservée.</p>
+        </div>
+    </section>
+
+    <main class="story-container">
+        <!-- 1. DISTRACTION -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front">
+                    <p class="card-title en">The Distraction Fog</p>
+                    <p class="card-title fr">Brouillard de Distraction</p>
+                    <div class="infographic-stat">FRAGILE</div>
+                    <p class="en">Constant pings dilute your absolute focus.</p>
+                    <p class="fr">Les alertes constantes diluent votre attention.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="solution-badge" style="background: var(--primary);">Deep Work</div>
+                    <ul class="en">
+                        <li><strong>Unbroken Blocks:</strong> Schedule 90-min deep work blocks.</li>
+                        <li><strong>Silence:</strong> Disconnect all digital pings.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>Blocs Ininterrompus :</strong> Planifiez 90 min de travail profond.</li>
+                        <li><strong>Silence :</strong> Coupez toutes les notifications.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 2. OVERLOAD -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front" style="border-top-color: var(--secondary);">
+                    <p class="card-title en">Information Overload</p>
+                    <p class="card-title fr">Surcharge d'Infos</p>
+                    <div class="infographic-stat" style="color: var(--secondary);">NOISE</div>
+                    <p class="en">Drowning in emails obscures objectives.</p>
+                    <p class="fr">Se noyer dans les emails masque l'essentiel.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back" style="border-color: var(--secondary);">
+                    <div class="solution-badge" style="background: var(--secondary); color:#fff;">Batching</div>
+                    <ul class="en">
+                        <li><strong>Batches:</strong> Process emails twice a day only.</li>
+                        <li><strong>Asynchronous:</strong> Rely on delayed communication.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>Lots :</strong> Traitez les mails 2 fois par jour.</li>
+                        <li><strong>Asynchrone :</strong> Priorisez les échanges différés.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 3. DECISION FATIGUE -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front" style="border-top-color: var(--warning);">
+                    <p class="card-title en">Decision Fatigue</p>
+                    <p class="card-title fr">Fatigue Décisionnelle</p>
+                    <div class="infographic-stat" style="color: var(--warning);">DEPLETED</div>
+                    <p class="en">Wasting willpower on trivial choices.</p>
+                    <p class="fr">Gaspiller la volonté sur des choix triviaux.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back" style="border-color: var(--warning);">
+                    <div class="solution-badge" style="background: var(--warning);">Routine</div>
+                    <ul class="en">
+                        <li><strong>Automate:</strong> Simplify daily meals and outfits.</li>
+                        <li><strong>Delegate:</strong> Let others decide reversible things.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>Automatisez :</strong> Simplifiez repas et tenues.</li>
+                        <li><strong>Déléguez :</strong> Laissez les autres décider du réversible.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 4. MULTITASKING -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front" style="border-top-color: var(--success);">
+                    <p class="card-title en">The Multitasking Myth</p>
+                    <p class="card-title fr">Le Mythe du Multitâche</p>
+                    <div class="infographic-stat" style="color: var(--success);">-40%</div>
+                    <p class="en">Juggling many tasks fractures attention.</p>
+                    <p class="fr">Jongler fracture votre capacité d'attention.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back" style="border-color: var(--success);">
+                    <div class="solution-badge" style="background: var(--success);">Monotasking</div>
+                    <ul class="en">
+                        <li><strong>Sequential:</strong> Complete one task before another.</li>
+                        <li><strong>The Power of Finish:</strong> Measure finished projects.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>Séquentiel :</strong> Une seule tâche à la fois.</li>
+                        <li><strong>L'Art de Finir :</strong> Mesurez les projets clos.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 5. ANXIETY -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front" style="border-top-color: var(--pink);">
+                    <p class="card-title en">Emotional Noise</p>
+                    <p class="card-title fr">Bruit Émotionnel</p>
+                    <div class="infographic-stat" style="color: var(--pink);">LOOPS</div>
+                    <p class="en">Unfinished tasks breed constant anxiety.</p>
+                    <p class="fr">Les tâches inachevées créent de l'anxiété.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back" style="border-color: var(--pink);">
+                    <div class="solution-badge" style="background: var(--pink); color:#fff;">Brain Dump</div>
+                    <ul class="en">
+                        <li><strong>Externalize:</strong> Write down every worry on paper.</li>
+                        <li><strong>Trusted System:</strong> Capture loops so RAM is free.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>Externaliser :</strong> Notez chaque souci par écrit.</li>
+                        <li><strong>Système Fiable :</strong> Libérez votre mémoire vive.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 6. PERFECTION -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front" style="border-top-color: var(--danger);">
+                    <p class="card-title en">Perfectionism</p>
+                    <p class="card-title fr">Perfectionnisme</p>
+                    <div class="infographic-stat" style="color: var(--danger);">DELAY</div>
+                    <p class="en">Endless polishing prevents momentum.</p>
+                    <p class="fr">Le polissage infini bloque la dynamique.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back" style="border-color: var(--danger);">
+                    <div class="solution-badge" style="background: var(--danger); color: #fff;">80/20 Rule</div>
+                    <ul class="en">
+                        <li><strong>Ship It:</strong> 80% done and delivered is victory.</li>
+                        <li><strong>Iterate:</strong> Launch now, adapt based on friction.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>Livrez :</strong> 80% fini est une victoire totale.</li>
+                        <li><strong>Itérez :</strong> Lancez, puis adaptez au terrain.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 7. SCARCITY -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front" style="border-top-color: #6366f1;">
+                    <p class="card-title en">Calendar Scarcity</p>
+                    <p class="card-title fr">Pénurie de Temps</p>
+                    <div class="infographic-stat" style="color: #6366f1;">0 HRS</div>
+                    <p class="en">Reactive meetings leave no room to think.</p>
+                    <p class="fr">L'agenda réactif empêche la réflexion.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back" style="border-color: #6366f1;">
+                    <div class="solution-badge" style="background: #6366f1; color:#fff;">Time Blocking</div>
+                    <ul class="en">
+                        <li><strong>Thinking Time:</strong> Protect non-negotiable margins.</li>
+                        <li><strong>The Word NO:</strong> Refuse meetings without agendas.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>Temps de Réflexion :</strong> Protégez vos marges.</li>
+                        <li><strong>Dire NON :</strong> Refusez sans ordre du jour.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 8. REACTIVE -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front" style="border-top-color: #14b8a6;">
+                    <p class="card-title en">Reactive Workflow</p>
+                    <p class="card-title fr">Flux Réactif</p>
+                    <div class="infographic-stat" style="color: #14b8a6;">CHAOS</div>
+                    <p class="en">Surrendering your agenda to emergencies.</p>
+                    <p class="fr">Céder son agenda aux urgences des autres.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back" style="border-color: #14b8a6;">
+                    <div class="solution-badge" style="background: #14b8a6;">The Big 3</div>
+                    <ul class="en">
+                        <li><strong>Proactive Triage:</strong> Night before critical tasks.</li>
+                        <li><strong>Offense First:</strong> Execute Big 3 before emails.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>Triage Proactif :</strong> Fixez 3 priorités la veille.</li>
+                        <li><strong>L'Offensive :</strong> Finissez-les avant les mails.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 9. BOUNDARIES -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front" style="border-top-color: #0ea5e9;">
+                    <p class="card-title en">Boundary Bleed</p>
+                    <p class="card-title fr">Fuites des Limites</p>
+                    <div class="infographic-stat" style="color: #0ea5e9;">24/7</div>
+                    <p class="en">Allowing work to bleed into recovery hours.</p>
+                    <p class="fr">Laisser le travail envahir la récupération.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back" style="border-color: #0ea5e9;">
+                    <div class="solution-badge" style="background: #0ea5e9; color:#fff;">Ritual</div>
+                    <ul class="en">
+                        <li><strong>The Line:</strong> Declare a hard "shutdown complete."</li>
+                        <li><strong>Detox:</strong> Disconnect to allow subconscious processing.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>La Ligne :</strong> Déclarez un arrêt total quotidien.</li>
+                        <li><strong>Détox :</strong> Déconnectez pour mieux digérer.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 10. DEPLETION -->
+        <article class="scene">
+            <div class="flashcard">
+                <div class="card-face card-front" style="border-top-color: #f43f5e;">
+                    <p class="card-title en">Energy Depletion</p>
+                    <p class="card-title fr">Épuisement</p>
+                    <div class="infographic-stat" style="color: #f43f5e;">BURNOUT</div>
+                    <p class="en">Running on adrenaline degrades judgment.</p>
+                    <p class="fr">Fonctionner à l'adrénaline dégrade tout.</p>
+                    <div class="card-hint">HOVER TO FLIP ↻</div>
+                </div>
+                <div class="card-face card-back" style="border-color: #f43f5e;">
+                    <div class="solution-badge" style="background: #f43f5e; color:#fff;">Renew</div>
+                    <ul class="en">
+                        <li><strong>Sleep:</strong> 8 hours is non-negotiable wealth.</li>
+                        <li><strong>Micro-Recovery:</strong> 5-min breaks to reset RAM.</li>
+                    </ul>
+                    <ul class="fr">
+                        <li><strong>Sommeil :</strong> 8h est un capital sacré.</li>
+                        <li><strong>Micro-Repos :</strong> Pauses de 5 min régulières.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <script>
+        function toggleLanguage() {
+            const html = document.documentElement;
+            const btn = document.getElementById('lang-btn');
+            if (html.getAttribute('lang') === 'en') {
+                html.setAttribute('lang', 'fr');
+                btn.innerText = '🇺🇸 English';
+            } else {
+                html.setAttribute('lang', 'en');
+                btn.innerText = '🇫🇷 Français';
+            }
+        }
+
+        // Canvas Brain Animation
+        const canvas = document.getElementById('brainCanvas');
+        const ctx = canvas.getContext('2d');
+        let t = 0;
+
+        function resize() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const nodes = [
+            {x:0.5, y:0.2, r:12}, {x:0.25, y:0.4, r:9}, {x:0.75, y:0.4, r:9},
+            {x:0.4, y:0.7, r:7}, {x:0.6, y:0.7, r:7}, {x:0.5, y:0.8, r:8}
+        ];
+        const connections = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,5],[3,4],[1,2]];
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width;
+            const h = canvas.height;
+            const primary = '#06b6d4';
+            
+            // Connections
+            ctx.strokeStyle = 'rgba(6, 182, 212, 0.15)';
+            ctx.lineWidth = 1;
+            connections.forEach(([a, b]) => {
+                ctx.beginPath();
+                ctx.moveTo(nodes[a].x * w, nodes[a].y * h);
+                ctx.lineTo(nodes[b].x * w, nodes[b].y * h);
+                ctx.stroke();
+            });
+
+            // Nodes
+            nodes.forEach((n, i) => {
+                const x = n.x * w;
+                const y = n.y * h;
+                const pulse = 1 + Math.sin(t + i) * 0.2;
+                
+                // Glow
+                ctx.beginPath();
+                ctx.arc(x, y, n.r * pulse * 2, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(6, 182, 212, 0.1)';
+                ctx.fill();
+
+                // Core
+                ctx.beginPath();
+                ctx.arc(x, y, n.r * pulse, 0, Math.PI * 2);
+                ctx.fillStyle = primary;
+                ctx.fill();
+            });
+
+            t += 0.04;
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        // Touch flip
+        document.querySelectorAll('.flashcard').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('is-flipped');
+            });
+        });
+    </script>
+</body>
+</html>
